@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@layer base {
+  body {
+    @apply bg-white dark:bg-dark-950 text-dark-900 dark:text-dark-100 transition-colors duration-300;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-primary-600/25 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-dark-200 dark:bg-dark-700 hover:bg-dark-300 dark:hover:bg-dark-600 text-dark-800 dark:text-dark-200 font-medium rounded-lg transition-all duration-200 active:scale-[0.98];
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 hover:bg-dark-100 dark:hover:bg-dark-800 text-dark-600 dark:text-dark-400 font-medium rounded-lg transition-all duration-200;
+  }
+
+  .btn-danger {
+    @apply inline-flex items-center justify-center px-6 py-2.5 bg-red-600 hover:bg-red-700 text-white font-medium rounded-lg transition-all duration-200 hover:shadow-lg hover:shadow-red-600/25 active:scale-[0.98];
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 bg-white dark:bg-dark-800 border border-dark-200 dark:border-dark-700 rounded-lg focus:ring-2 focus:ring-primary-500 focus:border-transparent outline-none transition-all duration-200 text-dark-900 dark:text-dark-100 placeholder:text-dark-400;
+  }
+
+  .card {
+    @apply bg-white dark:bg-dark-900 border border-dark-200 dark:border-dark-800 rounded-xl shadow-sm hover:shadow-md transition-all duration-300;
+  }
+
+  .prose-custom {
+    @apply prose prose-lg dark:prose-invert max-w-none
+      prose-headings:font-bold prose-headings:text-dark-900 dark:prose-headings:text-dark-100
+      prose-p:text-dark-700 dark:prose-p:text-dark-300 prose-p:leading-relaxed
+      prose-a:text-primary-600 dark:prose-a:text-primary-400 prose-a:no-underline hover:prose-a:underline
+      prose-code:text-primary-600 dark:prose-code:text-primary-400 prose-code:bg-dark-100 dark:prose-code:bg-dark-800 prose-code:px-1.5 prose-code:py-0.5 prose-code:rounded prose-code:text-sm prose-code:before:content-none prose-code:after:content-none
+      prose-pre:bg-dark-900 dark:prose-pre:bg-dark-950 prose-pre:border prose-pre:border-dark-200 dark:prose-pre:border-dark-800 prose-pre:rounded-xl
+      prose-img:rounded-xl prose-img:shadow-lg
+      prose-blockquote:border-primary-500 prose-blockquote:bg-primary-50 dark:prose-blockquote:bg-primary-950/20 prose-blockquote:rounded-r-lg prose-blockquote:py-1
+      prose-strong:text-dark-900 dark:prose-strong:text-dark-100
+      prose-li:text-dark-700 dark:prose-li:text-dark-300;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-dark-300 dark:bg-dark-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-dark-400 dark:bg-dark-600;
+}
+
+/* Markdown editor */
+.markdown-editor textarea {
+  @apply font-mono;
+}
