@@ -9,7 +9,7 @@ interface TocItem {
   level: number;
 }
 
-export function TableOfContents({ content }: { content: string }) {
+export function TableOfContents({ content, variant = 'both' }: { content: string; variant?: 'mobile' | 'desktop' | 'both' }) {
   const [headings, setHeadings] = useState<TocItem[]>([]);
   const [activeId, setActiveId] = useState<string>('');
   const [isOpen, setIsOpen] = useState(false);
@@ -76,7 +76,7 @@ export function TableOfContents({ content }: { content: string }) {
   return (
     <>
       {/* Desktop: Sticky sidebar */}
-      <nav className="hidden xl:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
+      {(variant === 'desktop' || variant === 'both') && <nav className="hidden xl:block sticky top-24 max-h-[calc(100vh-8rem)] overflow-y-auto">
         <h3 className="text-sm font-semibold text-dark-500 dark:text-dark-400 uppercase tracking-wider mb-3 flex items-center gap-2">
           <HiOutlineListBullet className="w-4 h-4" />
           On this page
@@ -99,10 +99,10 @@ export function TableOfContents({ content }: { content: string }) {
             </li>
           ))}
         </ul>
-      </nav>
+      </nav>}
 
       {/* Mobile: Collapsible */}
-      <div className="xl:hidden mb-8">
+      {(variant === 'mobile' || variant === 'both') && <div className="xl:hidden mb-8">
         <button
           onClick={() => setIsOpen(!isOpen)}
           className="flex items-center justify-between w-full px-4 py-3 bg-dark-50 dark:bg-dark-800/50 border border-dark-200 dark:border-dark-700 rounded-lg text-sm font-medium"
@@ -135,7 +135,7 @@ export function TableOfContents({ content }: { content: string }) {
             ))}
           </ul>
         )}
-      </div>
+      </div>}
     </>
   );
 }

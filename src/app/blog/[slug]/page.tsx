@@ -129,7 +129,7 @@ export default async function BlogPostPage({
             )}
 
             {/* Mobile TOC */}
-            <TableOfContents content={post.content} />
+            <TableOfContents content={post.content} variant="mobile" />
 
             {/* Content */}
             <div className="mb-12">
@@ -174,7 +174,7 @@ export default async function BlogPostPage({
 
           {/* Desktop TOC Sidebar */}
           <aside className="hidden xl:block">
-            <TableOfContents content={post.content} />
+            <TableOfContents content={post.content} variant="desktop" />
           </aside>
         </div>
       </div>
